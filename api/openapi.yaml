@@ -12,6 +12,5 @@ paths:
                 properties:
                   id: {type: integer}
                   status: {type: string}
-                  total: {type: number}
                   currency: {type: string}
                   in_stock: {type: boolean}
