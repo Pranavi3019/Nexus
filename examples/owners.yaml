@@ -1,0 +1,10 @@
+frontend: Web
+checkout: Payments
+orders: Commerce
+billing: Finance
+loyalty: Loyalty
+reports-batch: Finance
+admin-tool: Support
+legacy-exporter: Data
+inventory: Supply
+notifications: Growth

@@ -1,0 +1,35 @@
+# NEXUS PR bot: comments the blast radius on every pull request that changes the API spec,
+# and fails the check when a breaking change hits live consumers.
+name: nexus-impact
+on:
+  pull_request:
+    paths: ["api/openapi.yaml"]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  impact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install .
+      - name: Get the spec from the base branch
+        run: |
+          if git show origin/${{ github.base_ref }}:api/openapi.yaml > /tmp/old.yaml 2>/dev/null; then
+            echo "HAS_BASE=true" >> $GITHUB_ENV
+          else
+            echo "HAS_BASE=false" >> $GITHUB_ENV   # new spec file: nothing to compare
+          fi
+      - name: Analyze and comment
+        if: env.HAS_BASE == 'true'
+        run: |
+          nexus impact --old /tmp/old.yaml --new api/openapi.yaml --format markdown > nexus-report.md
+          gh pr comment ${{ github.event.pull_request.number }} --body-file nexus-report.md --edit-last --create-if-none
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Gate (fail on breaking changes with live consumers)
+        if: env.HAS_BASE == 'true'
+        run: nexus impact --old /tmp/old.yaml --new api/openapi.yaml --fail-on-breaking > /dev/null

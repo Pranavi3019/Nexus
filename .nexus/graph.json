@@ -1,0 +1,78 @@
+{
+  "built_at": 1796208352.3883986,
+  "owners": {
+    "frontend": "Web",
+    "orders": "Commerce",
+    "inventory": "Supply",
+    "billing": "Finance",
+    "loyalty": "Loyalty"
+  },
+  "edges": [
+    {
+      "consumer": "frontend",
+      "provider": "billing",
+      "method": "GET",
+      "route": "/invoices/{id}",
+      "calls": 120,
+      "first_seen": 1796111967.3004866,
+      "last_seen": 1796111970.3821754,
+      "fields": [
+        "invoice"
+      ]
+    },
+    {
+      "consumer": "orders",
+      "provider": "inventory",
+      "method": "GET",
+      "route": "/stock/{sku}",
+      "calls": 340,
+      "first_seen": 1796111967.290268,
+      "last_seen": 1796111970.3850768,
+      "fields": [
+        "available"
+      ]
+    },
+    {
+      "consumer": "frontend",
+      "provider": "orders",
+      "method": "GET",
+      "route": "/orders/{id}",
+      "calls": 120,
+      "first_seen": 1796111967.2873473,
+      "last_seen": 1796111970.376269,
+      "fields": [
+        "id",
+        "status",
+        "total"
+      ]
+    },
+    {
+      "consumer": "billing",
+      "provider": "orders",
+      "method": "GET",
+      "route": "/orders/{id}",
+      "calls": 180,
+      "first_seen": 1796111967.3041053,
+      "last_seen": 1796111970.383822,
+      "fields": [
+        "currency",
+        "customer_tier",
+        "id",
+        "total"
+      ]
+    },
+    {
+      "consumer": "loyalty",
+      "provider": "orders",
+      "method": "GET",
+      "route": "/orders/{id}",
+      "calls": 40,
+      "first_seen": 1796111967.332521,
+      "last_seen": 1796111970.336488,
+      "fields": [
+        "customer_tier",
+        "id"
+      ]
+    }
+  ]
+}

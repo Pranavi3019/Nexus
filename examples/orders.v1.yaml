@@ -1,0 +1,60 @@
+openapi: 3.0.3
+info: {title: Orders API, version: 1.4.0, x-nexus-service: orders}
+paths:
+  /orders:
+    get:
+      responses:
+        "200":
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: "#/components/schemas/Order"}}
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/NewOrder"}
+      responses:
+        "201":
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Order"}
+  /orders/{id}:
+    get:
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+      responses:
+        "200":
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Order"}
+  /orders/{id}/cancel:
+    post:
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+      responses:
+        "200":
+          content:
+            application/json:
+              schema: {type: object, properties: {cancelled: {type: boolean}}}
+components:
+  schemas:
+    Order:
+      type: object
+      required: [id, status]
+      properties:
+        id: {type: string}
+        status: {type: string}
+        total: {type: number}
+        currency: {type: string}
+        customer_tier: {type: string}
+        items:
+          type: array
+          items: {type: object, properties: {sku: {type: string}, qty: {type: integer}}}
+    NewOrder:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: {type: object, properties: {sku: {type: string}, qty: {type: integer}}}
+        coupon: {type: string}
