@@ -13,4 +13,5 @@ paths:
                   id: {type: integer}
                   status: {type: string}
                   currency: {type: string}
+                  customer_tier:{type: string}
                   in_stock: {type: boolean}
