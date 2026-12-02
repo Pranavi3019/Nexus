@@ -14,5 +14,4 @@ paths:
                   status: {type: string}
                   total: {type: number}
                   currency: {type: string}
-                  customer_tier: {type: string}
                   in_stock: {type: boolean}
